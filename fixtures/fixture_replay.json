@@ -1,0 +1,362 @@
+{
+  "fixture_id": "northstar-swarm-replay-v1",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "live_run": false,
+  "note": "Synthetic offline replay fixture matching Lanius osp-gen1 (/v1/extract_batch, /v1/extract) and TypeSafe Jev (/api/alpha/decisions) response schemas (not a live API call).",
+  "batch_replay": {
+    "request_id": "req_fixture_batch_001",
+    "model": "osp-gen1",
+    "lane": "short",
+    "diagnostics": {
+      "latency_ms": 215.0
+    },
+    "billing": {
+      "input_tokens": 2350,
+      "nano_usd_per_token": 30,
+      "amount_nano_usd": 70500,
+      "price_version": "osp-gen1-v1",
+      "status": "unbilled"
+    },
+    "results": [
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.97,
+        "spans": [
+          {
+            "source_id": "msg-07",
+            "start": 24,
+            "end": 258,
+            "text": "Edge gateway now enforces a hard 8-second upstream timeout cap on all inbound payment webhook handlers (POST /webhooks/stripe and /webhooks/adyen); handlers taking longer receive 504 immediately and gateway-level retries are disabled.",
+            "score": 0.98
+          },
+          {
+            "source_id": "msg-29",
+            "start": 93,
+            "end": 247,
+            "text": "inbound payment webhook HMAC verification must switch from X-Webhook-Signature to X-Pay-Sig-V2 (SHA-256 over timestamp.raw_body) before tonight's cutover.",
+            "score": 0.97
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.96,
+        "spans": [
+          {
+            "source_id": "msg-11",
+            "start": 28,
+            "end": 222,
+            "text": "Identity service migrated user session JWT signing keys from HS256 shared secrets to Ed25519 (EdDSA) JWKS; session verifiers must load public keys from AUTH_JWKS_JSON instead of JWT_HMAC_SECRET.",
+            "score": 0.97
+          },
+          {
+            "source_id": "msg-33",
+            "start": 69,
+            "end": 208,
+            "text": "all active user session records moved from key prefix sess: to v2:session: so session lookups stay isolated from ephemeral rate-limit keys.",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.96,
+        "spans": [
+          {
+            "source_id": "msg-09",
+            "start": 80,
+            "end": 224,
+            "text": "no DROP COLUMN or destructive ALTER COLUMN TYPE statements are permitted on invoices until after Q1 close; migrations must be strictly additive.",
+            "score": 0.97
+          },
+          {
+            "source_id": "msg-26",
+            "start": 29,
+            "end": 194,
+            "text": "EU VAT calculation engine requires a new tax_region VARCHAR(16) NOT NULL DEFAULT 'US' column on the invoices table plus a composite index on (account_id, tax_region)",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.95,
+        "spans": [
+          {
+            "source_id": "msg-24",
+            "start": 24,
+            "end": 187,
+            "text": "Internal storefront BFF /internal/checkout/preview and /internal/cart/quote now serialize amount_cents as a decimal string (e.g. \"12990\") instead of a JSON integer",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.96,
+        "spans": [
+          {
+            "source_id": "msg-15",
+            "start": 52,
+            "end": 229,
+            "text": "the custom full-text search tokenizer dropped its static English stopword list so exact phrase queries match; indexing pipelines must stop stripping stopwords prior to stemming.",
+            "score": 0.97
+          },
+          {
+            "source_id": "msg-35",
+            "start": 31,
+            "end": 197,
+            "text": "Document ingestion Kafka event schema bumped to v2 on topic docs.ingest: the markdown payload field body_md has been renamed to content_text (normalized plain UTF-8).",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.97,
+        "spans": [
+          {
+            "source_id": "msg-20",
+            "start": 28,
+            "end": 227,
+            "text": "BREAKING CHANGE for public v2.4.0 release (@release-worker): removed deprecated GET /v1/legacy-export endpoint and X-Tenant-Slug query fallback; external API callers must migrate to POST /v2/exports.",
+            "score": 0.98
+          },
+          {
+            "source_id": "msg-37",
+            "start": 22,
+            "end": 235,
+            "text": "Public v2.4.0 breaking change merged to main: the Northstar Node SDK dropped Node 18 support (minimum runtime is now Node 20+) and removed the default createClient() export in favor of named new NorthstarClient().",
+            "score": 0.97
+          }
+        ]
+      },
+      {
+        "status": "empty",
+        "uncertain": false,
+        "confidence": 0.94,
+        "spans": []
+      },
+      {
+        "status": "empty",
+        "uncertain": false,
+        "confidence": 0.95,
+        "spans": []
+      }
+    ]
+  },
+  "sequential_replay": {
+    "request_id": "req_fixture_seq_001",
+    "model": "osp-gen1",
+    "lane": "short",
+    "diagnostics": {
+      "latency_ms": 620.0
+    },
+    "billing": {
+      "input_tokens": 17680,
+      "nano_usd_per_token": 30,
+      "amount_nano_usd": 530400,
+      "price_version": "osp-gen1-v1",
+      "status": "unbilled"
+    },
+    "results": [
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.97,
+        "spans": [
+          {
+            "source_id": "msg-07",
+            "start": 24,
+            "end": 258,
+            "text": "Edge gateway now enforces a hard 8-second upstream timeout cap on all inbound payment webhook handlers (POST /webhooks/stripe and /webhooks/adyen); handlers taking longer receive 504 immediately and gateway-level retries are disabled.",
+            "score": 0.98
+          },
+          {
+            "source_id": "msg-29",
+            "start": 93,
+            "end": 247,
+            "text": "inbound payment webhook HMAC verification must switch from X-Webhook-Signature to X-Pay-Sig-V2 (SHA-256 over timestamp.raw_body) before tonight's cutover.",
+            "score": 0.97
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.96,
+        "spans": [
+          {
+            "source_id": "msg-11",
+            "start": 28,
+            "end": 222,
+            "text": "Identity service migrated user session JWT signing keys from HS256 shared secrets to Ed25519 (EdDSA) JWKS; session verifiers must load public keys from AUTH_JWKS_JSON instead of JWT_HMAC_SECRET.",
+            "score": 0.97
+          },
+          {
+            "source_id": "msg-33",
+            "start": 69,
+            "end": 208,
+            "text": "all active user session records moved from key prefix sess: to v2:session: so session lookups stay isolated from ephemeral rate-limit keys.",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.96,
+        "spans": [
+          {
+            "source_id": "msg-09",
+            "start": 80,
+            "end": 224,
+            "text": "no DROP COLUMN or destructive ALTER COLUMN TYPE statements are permitted on invoices until after Q1 close; migrations must be strictly additive.",
+            "score": 0.97
+          },
+          {
+            "source_id": "msg-26",
+            "start": 29,
+            "end": 194,
+            "text": "EU VAT calculation engine requires a new tax_region VARCHAR(16) NOT NULL DEFAULT 'US' column on the invoices table plus a composite index on (account_id, tax_region)",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.95,
+        "spans": [
+          {
+            "source_id": "msg-24",
+            "start": 24,
+            "end": 187,
+            "text": "Internal storefront BFF /internal/checkout/preview and /internal/cart/quote now serialize amount_cents as a decimal string (e.g. \"12990\") instead of a JSON integer",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.96,
+        "spans": [
+          {
+            "source_id": "msg-15",
+            "start": 52,
+            "end": 229,
+            "text": "the custom full-text search tokenizer dropped its static English stopword list so exact phrase queries match; indexing pipelines must stop stripping stopwords prior to stemming.",
+            "score": 0.97
+          },
+          {
+            "source_id": "msg-35",
+            "start": 31,
+            "end": 197,
+            "text": "Document ingestion Kafka event schema bumped to v2 on topic docs.ingest: the markdown payload field body_md has been renamed to content_text (normalized plain UTF-8).",
+            "score": 0.96
+          }
+        ]
+      },
+      {
+        "status": "answered",
+        "uncertain": false,
+        "confidence": 0.97,
+        "spans": [
+          {
+            "source_id": "msg-20",
+            "start": 28,
+            "end": 227,
+            "text": "BREAKING CHANGE for public v2.4.0 release (@release-worker): removed deprecated GET /v1/legacy-export endpoint and X-Tenant-Slug query fallback; external API callers must migrate to POST /v2/exports.",
+            "score": 0.98
+          },
+          {
+            "source_id": "msg-37",
+            "start": 22,
+            "end": 235,
+            "text": "Public v2.4.0 breaking change merged to main: the Northstar Node SDK dropped Node 18 support (minimum runtime is now Node 20+) and removed the default createClient() export in favor of named new NorthstarClient().",
+            "score": 0.97
+          }
+        ]
+      },
+      {
+        "status": "empty",
+        "uncertain": false,
+        "confidence": 0.94,
+        "spans": []
+      },
+      {
+        "status": "empty",
+        "uncertain": false,
+        "confidence": 0.95,
+        "spans": []
+      }
+    ]
+  },
+  "jev_replay": {
+    "model": "typesafe/jev-1.14",
+    "provider": "OpenRouter / TypeSafe",
+    "endpoint": "/api/alpha/decisions",
+    "routing_threshold": 0.5,
+    "concurrency": 8,
+    "api_calls": 48,
+    "usage": {
+      "input_tokens": 27600,
+      "output_tokens": 3600,
+      "cost_usd": 0.0011592,
+      "cost_source": "fixture_replay"
+    },
+    "per_call_latency_ms": {
+      "avg": 260.0,
+      "median": 250.0,
+      "p95": 340.0,
+      "min": 195.0,
+      "max": 385.0,
+      "sum": 12480.0
+    },
+    "end_to_end_ms": 1750.0,
+    "default_low_score": 0.02,
+    "per_message_scores": {
+      "msg-03": { "payments-worker": 0.14 },
+      "msg-04": { "migrations-worker": 0.12 },
+      "msg-05": { "auth-worker": 0.08 },
+      "msg-06": { "checkout-ui-worker": 0.09 },
+      "msg-07": { "payments-worker": 0.93 },
+      "msg-08": { "search-idx-worker": 0.11 },
+      "msg-09": { "migrations-worker": 0.91 },
+      "msg-11": { "auth-worker": 0.94 },
+      "msg-12": { "release-worker": 0.21 },
+      "msg-14": { "payments-worker": 0.19 },
+      "msg-15": { "search-idx-worker": 0.92 },
+      "msg-16": { "docs-faq-worker": 0.15 },
+      "msg-18": { "migrations-worker": 0.17 },
+      "msg-19": { "auth-worker": 0.16 },
+      "msg-20": { "release-worker": 0.95 },
+      "msg-21": { "mobile-icons-worker": 0.18 },
+      "msg-22": { "payments-worker": 0.11 },
+      "msg-24": { "checkout-ui-worker": 0.93 },
+      "msg-26": { "migrations-worker": 0.92 },
+      "msg-27": { "search-idx-worker": 0.13 },
+      "msg-29": { "payments-worker": 0.94 },
+      "msg-31": { "checkout-ui-worker": 0.12 },
+      "msg-32": { "docs-faq-worker": 0.22 },
+      "msg-33": { "auth-worker": 0.92 },
+      "msg-35": { "search-idx-worker": 0.91 },
+      "msg-37": { "release-worker": 0.94 },
+      "msg-38": { "auth-worker": 0.14 },
+      "msg-39": { "mobile-icons-worker": 0.16 },
+      "msg-40": { "search-idx-worker": 0.15 },
+      "msg-41": { "payments-worker": 0.12 },
+      "msg-43": { "checkout-ui-worker": 0.09 },
+      "msg-44": { "migrations-worker": 0.18 },
+      "msg-46": { "release-worker": 0.24 }
+    }
+  }
+}

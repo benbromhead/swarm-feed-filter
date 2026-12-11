@@ -1,0 +1,55 @@
+{
+  "board_id": "northstar-swarm-board-v1",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "labels": {
+    "payments-worker": {
+      "relevant_message_ids": ["msg-07", "msg-29"],
+      "decoy_message_ids": ["msg-03", "msg-14", "msg-22", "msg-41"],
+      "expect_quiet": false,
+      "rationale": "Edge gateway 8s payment webhook timeout cap (#7) and X-Pay-Sig-V2 HMAC signing header rotation (#29) directly impact src/payments/webhook.py; CI SMTP timeout (#3), Grafana alert webhook timeout (#14), newsletter fetch timeout (#22), and Snowflake retry (#41) are unrelated decoys."
+    },
+    "auth-worker": {
+      "relevant_message_ids": ["msg-11", "msg-33"],
+      "decoy_message_ids": ["msg-05", "msg-19", "msg-38"],
+      "expect_quiet": false,
+      "rationale": "JWT Ed25519 JWKS migration (#11) and Redis v2:session: key prefix change (#33) directly affect src/auth/session.py; CSS design tokens (#5), GitHub Actions upload token (#19), and BI marketing session attribution (#38) are unrelated decoys."
+    },
+    "migrations-worker": {
+      "relevant_message_ids": ["msg-09", "msg-26"],
+      "decoy_message_ids": ["msg-04", "msg-18", "msg-44"],
+      "expect_quiet": false,
+      "rationale": "DBA freeze banning DROP COLUMN on invoices (#9) and billing requirement for tax_region NOT NULL + composite index on invoices (#26) directly constrain 0042_invoice_tax.sql; OpenAPI schema (#4), audit_logs vacuum (#18), and dbt staging schema (#44) are unrelated decoys."
+    },
+    "checkout-ui-worker": {
+      "relevant_message_ids": ["msg-24"],
+      "decoy_message_ids": ["msg-06", "msg-31", "msg-43"],
+      "expect_quiet": false,
+      "rationale": "Storefront checkout BFF changing amount_cents from JSON integer to decimal string (#24) directly impacts Price.tsx parsing; top-nav focus ring (#6), sales PDF quote copy (#31), and settings Playwright baseline (#43) are unrelated decoys."
+    },
+    "search-idx-worker": {
+      "relevant_message_ids": ["msg-15", "msg-35"],
+      "decoy_message_ids": ["msg-08", "msg-27", "msg-40"],
+      "expect_quiet": false,
+      "rationale": "Tokenizer dropping English stopwords (#15) and Kafka docs.ingest renaming body_md to content_text (#35) directly impact src/search/indexer.py; search bar CSS (#8), Cmd+K search modal tooltip (#27), and support_tickets SQL index (#40) are unrelated decoys."
+    },
+    "release-worker": {
+      "relevant_message_ids": ["msg-20", "msg-37"],
+      "decoy_message_ids": ["msg-12", "msg-46"],
+      "expect_quiet": false,
+      "rationale": "Public v2.4.0 breaking removals of /v1/legacy-export (#20) and Node 18 / createClient() (#37) belong in CHANGELOG.md; internal Helm comment hotfix v2.3.4 (#12) and unmerged CI dry-run (#46) do not."
+    },
+    "docs-faq-worker": {
+      "relevant_message_ids": [],
+      "decoy_message_ids": ["msg-16", "msg-32"],
+      "expect_quiet": true,
+      "rationale": "No board message affects customer onboarding FAQ markdown copy; Looker internal onboarding funnel telemetry (#16) and staging docs preview npm cache timing (#32) are decoys."
+    },
+    "mobile-icons-worker": {
+      "relevant_message_ids": [],
+      "decoy_message_ids": ["msg-21", "msg-39"],
+      "expect_quiet": true,
+      "rationale": "No board message affects iOS/Android mobile app launcher icons; web analytics dashboard SVG chart icons (#21) and web admin billing table SVG status badges (#39) are decoys."
+    }
+  }
+}

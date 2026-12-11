@@ -1,0 +1,71 @@
+{
+  "roster_id": "northstar-swarm-workers-v1",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "agents": [
+    {
+      "agent_id": "payments-worker",
+      "display_name": "Payments Worker",
+      "team": "Payments",
+      "owned_files": ["src/payments/webhook.py"],
+      "task": "Implement inbound payment webhook handling, timeout and retry handling, and HMAC signature verification in src/payments/webhook.py.",
+      "routing_question": "Which board messages report changes, constraints, or rotations that directly affect implementing inbound payment webhook handling (timeouts, retries, or webhook signature verification) in src/payments/webhook.py? Return all relevant messages, or nothing if none apply."
+    },
+    {
+      "agent_id": "auth-worker",
+      "display_name": "Auth Worker",
+      "team": "Identity",
+      "owned_files": ["src/auth/session.py"],
+      "task": "Maintain user session authentication, JWT token verification, and Redis session store lookups in src/auth/session.py.",
+      "routing_question": "Which board messages report changes that directly affect user session JWT token verification or Redis user session key storage in src/auth/session.py? Return all relevant messages, or nothing if none apply."
+    },
+    {
+      "agent_id": "migrations-worker",
+      "display_name": "Migrations Worker",
+      "team": "Billing DB",
+      "owned_files": ["db/migrations/0042_invoice_tax.sql"],
+      "task": "Author the Postgres schema migration db/migrations/0042_invoice_tax.sql updating the invoices table for tax reporting.",
+      "routing_question": "Which board messages report database freeze rules or column/index requirements that directly affect writing the Postgres schema migration on the invoices table (db/migrations/0042_invoice_tax.sql)? Return all relevant messages, or nothing if none apply."
+    },
+    {
+      "agent_id": "checkout-ui-worker",
+      "display_name": "Checkout UI Worker",
+      "team": "Storefront",
+      "owned_files": ["web/checkout/Price.tsx"],
+      "task": "Update checkout price formatting and cart quote totals in web/checkout/Price.tsx consuming the internal storefront checkout API.",
+      "routing_question": "Which board messages report API payload or serialization changes that directly affect rendering checkout prices and cart quote totals in web/checkout/Price.tsx? Return all relevant messages, or nothing if none apply."
+    },
+    {
+      "agent_id": "search-idx-worker",
+      "display_name": "Search Indexer Worker",
+      "team": "Search",
+      "owned_files": ["src/search/indexer.py"],
+      "task": "Update the full-text search indexer, tokenizer pipeline, and article ingestion consumer in src/search/indexer.py.",
+      "routing_question": "Which board messages report tokenizer, analyzer, or document ingestion event schema changes that directly affect the search indexing pipeline in src/search/indexer.py? Return all relevant messages, or nothing if none apply."
+    },
+    {
+      "agent_id": "release-worker",
+      "display_name": "Release Worker",
+      "team": "Release Ops",
+      "owned_files": ["CHANGELOG.md"],
+      "task": "Compile customer-facing public v2.4.0 breaking changes and migration notes in CHANGELOG.md.",
+      "routing_question": "Which board messages announce public customer-facing v2.4.0 breaking changes (API or SDK removals/migrations) that must be documented in CHANGELOG.md? Return all relevant messages, or nothing if none apply."
+    },
+    {
+      "agent_id": "docs-faq-worker",
+      "display_name": "Docs FAQ Worker",
+      "team": "Documentation",
+      "owned_files": ["docs/onboarding-faq.md"],
+      "task": "Write customer self-serve onboarding FAQ markdown documentation in docs/onboarding-faq.md explaining how to invite teammates and enable SSO.",
+      "routing_question": "Which board messages report product changes or requirements that directly affect writing the customer self-serve onboarding FAQ markdown guide (docs/onboarding-faq.md)? Return all relevant messages, or nothing if none apply."
+    },
+    {
+      "agent_id": "mobile-icons-worker",
+      "display_name": "Mobile Icons Worker",
+      "team": "Mobile",
+      "owned_files": ["assets/app-icons/"],
+      "task": "Export updated iOS and Android mobile app launcher icons and SVG vector drawables under assets/app-icons/.",
+      "routing_question": "Which board messages report changes or requirements that directly affect iOS or Android mobile app launcher icons under assets/app-icons/? Return all relevant messages, or nothing if none apply."
+    }
+  ]
+}

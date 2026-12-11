@@ -1,0 +1,39 @@
+=== swarm-feed-filter :: SYNTHETIC FIXTURE REPLAY — live API not run ===
+Board: northstar-swarm-board-v1 (48 messages) | Agents: 8 (6 active updates, 2 quiet)
+
+Approach Comparison (48-Message Shared Swarm Board -> 8 Specialist Agents):
+  Approach                      Signal Caught  Noise Dropped  Quiet Agents  Decoys Hit  Avg Chars/Agent
+  ----------------------------------------------------------------------------------------------------
+  Mentions only                   1/11 (9.1%)         100.0%           2/2           0               28
+  Broadcast all posts          11/11 (100.0%)           0.0%           0/2          22            7,435
+  Local keyword filter         11/11 (100.0%)          93.6%           0/2          17              789
+  Jev "For You" classifier     11/11 (100.0%)         100.0%           2/2           0              315
+  osp-gen1 "For You" feed      11/11 (100.0%)         100.0%           2/2           0       315 (244q)
+
+osp-gen1 Shared Batch Routing Breakdown (1 POST /v1/extract_batch call):
+  - payments-worker      status=routed                     routed=[msg-07, msg-29] expected=[msg-07, msg-29] chars=505 (quotes=388)/7435
+  - auth-worker          status=routed                     routed=[msg-11, msg-33] expected=[msg-11, msg-33] chars=430 (quotes=333)/7435
+  - migrations-worker    status=routed                     routed=[msg-09, msg-26] expected=[msg-09, msg-26] chars=445 (quotes=309)/7435
+  - checkout-ui-worker   status=routed                     routed=[msg-24] expected=[msg-24] chars=253 (quotes=163)/7435
+  - search-idx-worker    status=routed                     routed=[msg-15, msg-35] expected=[msg-15, msg-35] chars=426 (quotes=343)/7435
+  - release-worker       status=routed                     routed=[msg-20, msg-37] expected=[msg-20, msg-37] chars=462 (quotes=412)/7435
+  - docs-faq-worker      status=no_relevant_updates        routed=[— (undisturbed)] expected=[— (quiet)] chars=0/7435
+  - mobile-icons-worker  status=no_relevant_updates        routed=[— (undisturbed)] expected=[— (quiet)] chars=0/7435
+
+Jev Per-Message Classifier Breakdown (48 calls, noul >= 0.5):
+  - payments-worker      status=routed                     routed=[msg-07, msg-29] expected=[msg-07, msg-29] chars=505/7435
+  - auth-worker          status=routed                     routed=[msg-11, msg-33] expected=[msg-11, msg-33] chars=430/7435
+  - migrations-worker    status=routed                     routed=[msg-09, msg-26] expected=[msg-09, msg-26] chars=445/7435
+  - checkout-ui-worker   status=routed                     routed=[msg-24] expected=[msg-24] chars=253/7435
+  - search-idx-worker    status=routed                     routed=[msg-15, msg-35] expected=[msg-15, msg-35] chars=426/7435
+  - release-worker       status=routed                     routed=[msg-20, msg-37] expected=[msg-20, msg-37] chars=462/7435
+  - docs-faq-worker      status=no_relevant_updates        routed=[— (undisturbed)] expected=[— (quiet)] chars=0/7435
+  - mobile-icons-worker  status=no_relevant_updates        routed=[— (undisturbed)] expected=[— (quiet)] chars=0/7435
+
+Measured Telemetry:
+  osp-gen1 Batch (/v1/extract_batch): calls=1 | input_tokens=2,350 | cost=$0.000071 (fixture_replay) | provider_latency=215.0 ms | wall_time=n/a | verified_spans=11/11
+  osp-gen1 Sequential (/v1/extract):  calls=8 | input_tokens=17,680 | cost=$0.000530 | provider_latency=620.0 ms | wall_time=n/a
+  osp-gen1 Batch advantage:           7.52x fewer input tokens | 7.52x lower API cost
+  Jev (typesafe/jev-1.14 via /api/alpha/decisions): calls=48 (concurrency=8) | input_tokens=27,600 | cost=$0.001159 (fixture_replay) | wall_time=1750.0 ms
+  Jev per-call latency & threshold:   avg=260.0 ms, median=250.0 ms, p95=340.0 ms, sum=12480.0 ms | threshold=noul>=0.5
+  Head-to-head (osp-gen1 vs Jev):     48x fewer API calls | 11.74x fewer input tokens | 16.44x lower API cost

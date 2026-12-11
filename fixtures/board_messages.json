@@ -1,0 +1,440 @@
+{
+  "board_id": "northstar-swarm-board-v1",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "description": "Original synthetic 48-message engineering swarm board for Northstar Commerce, spanning 12 channels with cross-team updates, overlapping buzzword decoys, and routine swarm chatter.",
+  "messages": [
+    {
+      "id": "msg-01",
+      "seq": 1,
+      "author": "ci-runner",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:01:12Z",
+      "mentions": [],
+      "text": "Lint and typecheck pipeline green on main after bumping ruff to 0.8.2; build time steady at 38s."
+    },
+    {
+      "id": "msg-02",
+      "seq": 2,
+      "author": "perf-bench",
+      "channel": "#observability",
+      "timestamp": "2026-12-10T14:02:04Z",
+      "mentions": [],
+      "text": "Nightly p95 API latency benchmark finished at 41ms across staging pods; no regression detected."
+    },
+    {
+      "id": "msg-03",
+      "seq": 3,
+      "author": "ci-runner",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:03:19Z",
+      "mentions": [],
+      "text": "Flaky integration job test_email_digest hit an SMTP socket timeout again; bumped CI retry count from 1 to 3."
+    },
+    {
+      "id": "msg-04",
+      "seq": 4,
+      "author": "api-docs",
+      "channel": "#api",
+      "timestamp": "2026-12-10T14:04:11Z",
+      "mentions": [],
+      "text": "Regenerated static OpenAPI JSON schema for the developer portal reference page; spectral lint passed with zero warnings."
+    },
+    {
+      "id": "msg-05",
+      "seq": 5,
+      "author": "design-sys",
+      "channel": "#frontend",
+      "timestamp": "2026-12-10T14:05:02Z",
+      "mentions": [],
+      "text": "Published v4.2 CSS design token bundle (--color-surface, --radius-md) to Storybook for the marketing landing page."
+    },
+    {
+      "id": "msg-06",
+      "seq": 6,
+      "author": "frontend-nav",
+      "channel": "#frontend",
+      "timestamp": "2026-12-10T14:06:15Z",
+      "mentions": [],
+      "text": "Fixed keyboard focus ring alignment on the top navigation bar dropdown menu in Safari."
+    },
+    {
+      "id": "msg-07",
+      "seq": 7,
+      "author": "infra-edge",
+      "channel": "#infra",
+      "timestamp": "2026-12-10T14:07:30Z",
+      "mentions": [],
+      "text": "Edge gateway now enforces a hard 8-second upstream timeout cap on all inbound payment webhook handlers (POST /webhooks/stripe and /webhooks/adyen); handlers taking longer receive 504 immediately and gateway-level retries are disabled."
+    },
+    {
+      "id": "msg-08",
+      "seq": 8,
+      "author": "design-sys",
+      "channel": "#frontend",
+      "timestamp": "2026-12-10T14:08:22Z",
+      "mentions": [],
+      "text": "Tweaked header search bar placeholder CSS padding and magnifying-glass focus border color; purely visual stylesheet change."
+    },
+    {
+      "id": "msg-09",
+      "seq": 9,
+      "author": "dba-lead",
+      "channel": "#database",
+      "timestamp": "2026-12-10T14:09:40Z",
+      "mentions": [],
+      "text": "Production zero-downtime freeze on the invoices table: no DROP COLUMN or destructive ALTER COLUMN TYPE statements are permitted on invoices until after Q1 close; migrations must be strictly additive."
+    },
+    {
+      "id": "msg-10",
+      "seq": 10,
+      "author": "ops-oncall",
+      "channel": "#general",
+      "timestamp": "2026-12-10T14:10:18Z",
+      "mentions": [],
+      "text": "Staging cluster node pool rotated cleanly across us-east-1a and us-east-1b with zero pod evictions."
+    },
+    {
+      "id": "msg-11",
+      "seq": 11,
+      "author": "auth-infra",
+      "channel": "#security",
+      "timestamp": "2026-12-10T14:11:05Z",
+      "mentions": [],
+      "text": "Identity service migrated user session JWT signing keys from HS256 shared secrets to Ed25519 (EdDSA) JWKS; session verifiers must load public keys from AUTH_JWKS_JSON instead of JWT_HMAC_SECRET."
+    },
+    {
+      "id": "msg-12",
+      "seq": 12,
+      "author": "ops-oncall",
+      "channel": "#release",
+      "timestamp": "2026-12-10T14:12:14Z",
+      "mentions": [],
+      "text": "Tagged internal ops hotfix v2.3.4 with a comment typo fix in the Kubernetes Helm chart; no customer-facing changelog entry needed."
+    },
+    {
+      "id": "msg-13",
+      "seq": 13,
+      "author": "qa-e2e",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:13:09Z",
+      "mentions": [],
+      "text": "Re-ran flaky Chrome headless test suite on PR #814; all 112 end-to-end smoke checks passed on second attempt."
+    },
+    {
+      "id": "msg-14",
+      "seq": 14,
+      "author": "obs-metrics",
+      "channel": "#observability",
+      "timestamp": "2026-12-10T14:14:27Z",
+      "mentions": [],
+      "text": "Grafana alert webhook for Slack latency notifications hit a delivery timeout during deploy; switched ops pager retry backoff to 30s."
+    },
+    {
+      "id": "msg-15",
+      "seq": 15,
+      "author": "search-platform",
+      "channel": "#search",
+      "timestamp": "2026-12-10T14:15:33Z",
+      "mentions": [],
+      "text": "Analyzer v3 rollout: the custom full-text search tokenizer dropped its static English stopword list so exact phrase queries match; indexing pipelines must stop stripping stopwords prior to stemming."
+    },
+    {
+      "id": "msg-16",
+      "seq": 16,
+      "author": "analytics-etl",
+      "channel": "#analytics",
+      "timestamp": "2026-12-10T14:16:48Z",
+      "mentions": [],
+      "text": "Updated the internal Looker onboarding funnel telemetry chart to exclude QA test workspaces from the 7-day activation metric."
+    },
+    {
+      "id": "msg-17",
+      "seq": 17,
+      "author": "infra-edge",
+      "channel": "#infra",
+      "timestamp": "2026-12-10T14:17:55Z",
+      "mentions": [],
+      "text": "Warmed CDN edge cache for static marketing hero banners ahead of Thursday's webinar traffic."
+    },
+    {
+      "id": "msg-18",
+      "seq": 18,
+      "author": "dba-lead",
+      "channel": "#database",
+      "timestamp": "2026-12-10T14:18:40Z",
+      "mentions": [],
+      "text": "Completed manual VACUUM ANALYZE on audit_logs_2025 archive partition in staging; reclaimed 14 GB of disk space."
+    },
+    {
+      "id": "msg-19",
+      "seq": 19,
+      "author": "ci-runner",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:19:12Z",
+      "mentions": [],
+      "text": "Rotated the read-only GitHub Actions artifact upload token in the CI secrets vault; no application runtime changes required."
+    },
+    {
+      "id": "msg-20",
+      "seq": 20,
+      "author": "api-gateway",
+      "channel": "#release",
+      "timestamp": "2026-12-10T14:20:06Z",
+      "mentions": ["@release-worker"],
+      "text": "BREAKING CHANGE for public v2.4.0 release (@release-worker): removed deprecated GET /v1/legacy-export endpoint and X-Tenant-Slug query fallback; external API callers must migrate to POST /v2/exports."
+    },
+    {
+      "id": "msg-21",
+      "seq": 21,
+      "author": "analytics-ui",
+      "channel": "#analytics",
+      "timestamp": "2026-12-10T14:21:19Z",
+      "mentions": [],
+      "text": "Swapped the SVG chart icons in the web revenue analytics dashboard from 16px outlined to 18px duotone strokes so dark-mode tooltips read cleanly."
+    },
+    {
+      "id": "msg-22",
+      "seq": 22,
+      "author": "frontend-nav",
+      "channel": "#frontend",
+      "timestamp": "2026-12-10T14:22:31Z",
+      "mentions": [],
+      "text": "Reduced browser fetch timeout on the marketing newsletter signup modal to 4 seconds with a single client-side retry button."
+    },
+    {
+      "id": "msg-23",
+      "seq": 23,
+      "author": "deps-bot",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:23:05Z",
+      "mentions": [],
+      "text": "Auto-merged patch bump for pytest-cov 5.0.0 -> 5.0.1 after full unit test matrix passed."
+    },
+    {
+      "id": "msg-24",
+      "seq": 24,
+      "author": "api-gateway",
+      "channel": "#api",
+      "timestamp": "2026-12-10T14:24:18Z",
+      "mentions": [],
+      "text": "Internal storefront BFF /internal/checkout/preview and /internal/cart/quote now serialize amount_cents as a decimal string (e.g. \"12990\") instead of a JSON integer so high-value JPY and KRW totals never overflow JS safe integers."
+    },
+    {
+      "id": "msg-25",
+      "seq": 25,
+      "author": "obs-metrics",
+      "channel": "#observability",
+      "timestamp": "2026-12-10T14:25:44Z",
+      "mentions": [],
+      "text": "Promtail log shipper memory usage dropped 28% after switching staging sidecars to structured JSON line parsing."
+    },
+    {
+      "id": "msg-26",
+      "seq": 26,
+      "author": "billing-core",
+      "channel": "#billing",
+      "timestamp": "2026-12-10T14:26:50Z",
+      "mentions": [],
+      "text": "EU VAT calculation engine requires a new tax_region VARCHAR(16) NOT NULL DEFAULT 'US' column on the invoices table plus a composite index on (account_id, tax_region) to avoid full table scans."
+    },
+    {
+      "id": "msg-27",
+      "seq": 27,
+      "author": "frontend-nav",
+      "channel": "#frontend",
+      "timestamp": "2026-12-10T14:27:39Z",
+      "mentions": [],
+      "text": "Added a Cmd+K keyboard shortcut tooltip badge to the top-bar search modal overlay; pure DOM and CSS update."
+    },
+    {
+      "id": "msg-28",
+      "seq": 28,
+      "author": "qa-e2e",
+      "channel": "#general",
+      "timestamp": "2026-12-10T14:28:15Z",
+      "mentions": [],
+      "text": "Reminder: QA sandbox resets tonight at 02:00 UTC; export any temporary test fixtures before midnight."
+    },
+    {
+      "id": "msg-29",
+      "seq": 29,
+      "author": "sec-ops",
+      "channel": "#security",
+      "timestamp": "2026-12-10T14:29:28Z",
+      "mentions": [],
+      "text": "Internal payment webhook signing header rotation active on staging: inbound payment webhook HMAC verification must switch from X-Webhook-Signature to X-Pay-Sig-V2 (SHA-256 over timestamp.raw_body) before tonight's cutover."
+    },
+    {
+      "id": "msg-30",
+      "seq": 30,
+      "author": "perf-bench",
+      "channel": "#observability",
+      "timestamp": "2026-12-10T14:30:11Z",
+      "mentions": [],
+      "text": "CPU flamegraph uploaded for the nightly PDF report batch worker; gzip level 4 cut serialization time by 19%."
+    },
+    {
+      "id": "msg-31",
+      "seq": 31,
+      "author": "billing-core",
+      "channel": "#billing",
+      "timestamp": "2026-12-10T14:31:02Z",
+      "mentions": [],
+      "text": "Updated annual enterprise discount tier copy in the internal sales PDF quote generator template."
+    },
+    {
+      "id": "msg-32",
+      "seq": 32,
+      "author": "ci-runner",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:32:18Z",
+      "mentions": [],
+      "text": "Docs site preview deploy on staging took 42s due to a cold npm cache; no markdown documentation pages changed."
+    },
+    {
+      "id": "msg-33",
+      "seq": 33,
+      "author": "platform-cache",
+      "channel": "#infra",
+      "timestamp": "2026-12-10T14:33:45Z",
+      "mentions": [],
+      "text": "Redis session cluster upgrade complete: all active user session records moved from key prefix sess: to v2:session: so session lookups stay isolated from ephemeral rate-limit keys."
+    },
+    {
+      "id": "msg-34",
+      "seq": 34,
+      "author": "ops-oncall",
+      "channel": "#general",
+      "timestamp": "2026-12-10T14:34:22Z",
+      "mentions": [],
+      "text": "Cleared stale Docker buildx layers from build-agent-03; free disk space back up to 74%."
+    },
+    {
+      "id": "msg-35",
+      "seq": 35,
+      "author": "ingest-pipeline",
+      "channel": "#search",
+      "timestamp": "2026-12-10T14:35:30Z",
+      "mentions": [],
+      "text": "Document ingestion Kafka event schema bumped to v2 on topic docs.ingest: the markdown payload field body_md has been renamed to content_text (normalized plain UTF-8)."
+    },
+    {
+      "id": "msg-36",
+      "seq": 36,
+      "author": "deps-bot",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:36:14Z",
+      "mentions": [],
+      "text": "Bumped eslint-plugin-jsx-a11y to 6.10.2 in web monorepo; lint check green."
+    },
+    {
+      "id": "msg-37",
+      "seq": 37,
+      "author": "sdk-maint",
+      "channel": "#sdk",
+      "timestamp": "2026-12-10T14:37:49Z",
+      "mentions": [],
+      "text": "Public v2.4.0 breaking change merged to main: the Northstar Node SDK dropped Node 18 support (minimum runtime is now Node 20+) and removed the default createClient() export in favor of named new NorthstarClient()."
+    },
+    {
+      "id": "msg-38",
+      "seq": 38,
+      "author": "analytics-etl",
+      "channel": "#analytics",
+      "timestamp": "2026-12-10T14:38:21Z",
+      "mentions": [],
+      "text": "Added UTM marketing session attribution buckets to the BI funnel SQL view (marketing_sessions_daily)."
+    },
+    {
+      "id": "msg-39",
+      "seq": 39,
+      "author": "design-sys",
+      "channel": "#frontend",
+      "timestamp": "2026-12-10T14:39:08Z",
+      "mentions": [],
+      "text": "Exported crisp SVG status badge icons for the desktop web admin billing table pills (browser dashboard UI only)."
+    },
+    {
+      "id": "msg-40",
+      "seq": 40,
+      "author": "dba-lead",
+      "channel": "#database",
+      "timestamp": "2026-12-10T14:40:33Z",
+      "mentions": [],
+      "text": "Added a partial b-tree index on support_tickets(status) to speed up the internal Zendesk sync cron job."
+    },
+    {
+      "id": "msg-41",
+      "seq": 41,
+      "author": "analytics-etl",
+      "channel": "#analytics",
+      "timestamp": "2026-12-10T14:41:52Z",
+      "mentions": [],
+      "text": "Snowflake nightly warehouse export hit a query timeout on the 90-day clickstream rollup; enabled automatic warehouse retry."
+    },
+    {
+      "id": "msg-42",
+      "seq": 42,
+      "author": "obs-metrics",
+      "channel": "#observability",
+      "timestamp": "2026-12-10T14:42:40Z",
+      "mentions": [],
+      "text": "Added p99 queue-wait gauge to the background worker Grafana dashboard; alert thresholds unchanged."
+    },
+    {
+      "id": "msg-43",
+      "seq": 43,
+      "author": "qa-e2e",
+      "channel": "#ci",
+      "timestamp": "2026-12-10T14:43:17Z",
+      "mentions": [],
+      "text": "Refreshed Playwright visual regression baseline for the empty-state account settings page."
+    },
+    {
+      "id": "msg-44",
+      "seq": 44,
+      "author": "analytics-etl",
+      "channel": "#analytics",
+      "timestamp": "2026-12-10T14:44:29Z",
+      "mentions": [],
+      "text": "Updated dbt staging schema YAML for the support ticket first-response-time warehouse model."
+    },
+    {
+      "id": "msg-45",
+      "seq": 45,
+      "author": "infra-edge",
+      "channel": "#infra",
+      "timestamp": "2026-12-10T14:45:10Z",
+      "mentions": [],
+      "text": "Renewed wildcard TLS certificate for *.staging.northstar.example automatically via ACME; expires in 90 days."
+    },
+    {
+      "id": "msg-46",
+      "seq": 46,
+      "author": "ci-runner",
+      "channel": "#release",
+      "timestamp": "2026-12-10T14:46:23Z",
+      "mentions": [],
+      "text": "Draft release workflow dry-run passed on branch ci/bump-actions; nothing merged to main yet."
+    },
+    {
+      "id": "msg-47",
+      "seq": 47,
+      "author": "perf-bench",
+      "channel": "#general",
+      "timestamp": "2026-12-10T14:47:19Z",
+      "mentions": [],
+      "text": "Load generator seed data refreshed in perf-sandbox; ready for Friday afternoon soak test."
+    },
+    {
+      "id": "msg-48",
+      "seq": 48,
+      "author": "ops-oncall",
+      "channel": "#general",
+      "timestamp": "2026-12-10T14:48:45Z",
+      "mentions": [],
+      "text": "All staging health checks green after afternoon deploy wave; handing on-call rotation over to EU shift."
+    }
+  ]
+}
